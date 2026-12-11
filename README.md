@@ -131,6 +131,21 @@ To deploy a publicly accessible instance on Render:
    python backend\manage.py collectstatic --noinput
    ```
 
+### Deploying on Vercel
+
+The repository includes a Vercel Python function entry point and routing configuration. In Vercel, keep the project root directory set to `.` and add these Production environment variables:
+
+- `DJANGO_SETTINGS_MODULE=config.settings_prod`
+- `DJANGO_SECRET_KEY` (a unique, securely generated value)
+- `DATABASE_URL` (a persistent PostgreSQL connection string; Vercel's function filesystem is not persistent)
+
+Run database migrations against that PostgreSQL database before using the site:
+```sh
+python backend/manage.py migrate
+```
+
+Do not use the local SQLite database for a deployed Vercel instance; serverless filesystem changes can be discarded between requests.
+
 ---
 
 ## 8. Academic Project Documentation

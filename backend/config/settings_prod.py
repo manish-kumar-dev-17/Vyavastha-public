@@ -15,7 +15,15 @@ if not SECRET_KEY:
     raise ValueError("DJANGO_SECRET_KEY environment variable is required in production.")
 
 # Allowed Hosts
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1,.onrender.com,.railway.app').split(',')
+ALLOWED_HOSTS = os.getenv(
+    'ALLOWED_HOSTS',
+    'localhost,127.0.0.1,.onrender.com,.railway.app,.vercel.app'
+).split(',')
+
+CSRF_TRUSTED_ORIGINS = [
+    *CSRF_TRUSTED_ORIGINS,
+    'https://*.vercel.app',
+]
 
 # Middleware: Add WhiteNoise for high-performance static file serving
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
