@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}My Reported Issues | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">My Reported Issues</h2>
+            <p class="text-muted small mb-0">Search, filter, and track lifecycle for all problems reported by your account</p>
+        </div>
+        <a href="{% url 'report_issue' %}" class="btn btn-cf-primary">
+            <i class="bi bi-camera-fill me-1"></i> Report New Issue
+        </a>
+    </div>
+
+    <!-- Filter Card -->
+    <div class="card card-cf p-3 mb-4 bg-white">
+        <form method="get" action="{% url 'my_issues' %}" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-secondary"></i></span>
+                    <input type="text" name="q" class="form-control border-start-0" placeholder="Search by Ticket ID, Title, Room..." value="{{ query }}">
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">-- All Statuses --</option>
+                    {% for s_val, s_label in status_choices %}
+                        <option value="{{ s_val }}" {% if status_filter == s_val %}selected{% endif %}>{{ s_label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+                    <option value="">-- All Categories --</option>
+                    {% for c_val, c_label in category_choices %}
+                        <option value="{{ c_val }}" {% if category_filter == c_val %}selected{% endif %}>{{ c_label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-cf-primary w-100" title="Apply Filters">
+                    <i class="bi bi-funnel-fill"></i>
+                </button>
+                {% if query or status_filter or category_filter %}
+                    <a href="{% url 'my_issues' %}" class="btn btn-outline-secondary" title="Clear Filters">
+                        <i class="bi bi-x-circle"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Table -->
+    <div class="card card-cf p-4">
+        {% if page_obj.object_list %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Issue Title</th>
+                            <th>Category</th>
+                            <th>Building &amp; Room</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Reported</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in page_obj %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'issue_detail' ticket.ticket_id %}" class="fw-bold text-success text-decoration-none">
+                                        {{ ticket.ticket_id }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ ticket.title }}</div>
+                                    <div class="text-xs text-muted text-truncate" style="max-width: 250px;">{{ ticket.description }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">{{ ticket.category }}</span>
+                                </td>
+                                <td>
+                                    <div class="small fw-semibold">{{ ticket.building.name }}</div>
+                                    <div class="text-xs text-muted">{{ ticket.location.room_or_area }}</div>
+                                </td>
+                                <td>
+                                    <span class="severity-{{ ticket.severity|lower }} small">
+                                        {{ ticket.severity }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-status-{{ ticket.status|slugify }} px-2 py-1">
+                                        {{ ticket.status }}
+                                    </span>
+                                </td>
+                                <td class="small text-muted">{{ ticket.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'issue_detail' ticket.ticket_id %}" class="btn btn-sm btn-cf-outline">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+                <nav class="d-flex justify-content-center mt-4">
+                    <ul class="pagination pagination-sm">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&status={{ status_filter }}&category={{ category_filter }}">Previous</a>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                                <a class="page-link" href="?page={{ num }}&q={{ query }}&status={{ status_filter }}&category={{ category_filter }}">{{ num }}</a>
+                            </li>
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}&status={{ status_filter }}&category={{ category_filter }}">Next</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-search fs-1 text-secondary d-block mb-2"></i>
+                <h6 class="fw-bold text-dark">No Matching Issues Found</h6>
+                <p class="small text-secondary mb-3">Try adjusting your search terms or filter selections.</p>
+                <a href="{% url 'my_issues' %}" class="btn btn-outline-secondary btn-sm">Reset All Filters</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

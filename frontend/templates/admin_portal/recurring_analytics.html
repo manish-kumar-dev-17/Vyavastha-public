@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}Predictive Maintenance &amp; Recurring Analytics | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4 py-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1">
+                    <i class="bi bi-graph-up-arrow me-1"></i> AI Model 5: Predictive Analytics
+                </span>
+                <span class="text-muted small">&bull; MTBF Asset Health &amp; Recurring Failure Hotspots</span>
+            </div>
+            <h2 class="fw-bold text-dark mb-0">Campus Predictive Maintenance Intelligence</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-cf-outline">
+                <i class="bi bi-arrow-left me-1"></i> Operations Cockpit
+            </a>
+            <a href="{% url 'admin_export_csv' %}" class="btn btn-cf-navy">
+                <i class="bi bi-download me-1"></i> Export Incident CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- 1. Predictive Maintenance Automated Action Cards -->
+    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Automated Preventative Maintenance Directives</h5>
+    <div class="row g-3 mb-4">
+        {% for rec in recommendations %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-cf p-4 h-100 
+                    {% if rec.level == 'CRITICAL' %}border-danger bg-danger-subtle
+                    {% elif rec.level == 'HIGH' %}border-warning bg-warning-subtle
+                    {% else %}border-info bg-light{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge 
+                            {% if rec.level == 'CRITICAL' %}bg-danger text-white
+                            {% elif rec.level == 'HIGH' %}bg-warning text-dark
+                            {% else %}bg-info text-white{% endif %} px-2 py-1 small fw-bold">
+                            {{ rec.level }} PRIORITY
+                        </span>
+                        <span class="small fw-semibold text-secondary">{{ rec.target }}</span>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-2">{{ rec.title }}</h6>
+                    <p class="small text-secondary mb-0">{{ rec.recommendation }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- 2. Building Recurring Hotspots -->
+        <div class="col-lg-6">
+            <div class="card card-cf p-4 h-100">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-building text-success me-2"></i> Building Incident Density Hotspots</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Building</th>
+                                <th>Total Incidents</th>
+                                <th>Critical</th>
+                                <th>Active Open</th>
+                                <th>Primary Domain</th>
+                                <th>Risk Index</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in building_stats %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold text-dark">{{ b.building.name }}</div>
+                                        <div class="text-xs text-muted">{{ b.building.code }} &bull; {{ b.building.total_floors }} Floors</div>
+                                    </td>
+                                    <td class="fw-bold text-dark">{{ b.total_incidents }}</td>
+                                    <td><span class="badge bg-danger-subtle text-danger px-2 py-1">{{ b.critical_count }}</span></td>
+                                    <td><span class="badge bg-warning-subtle text-dark px-2 py-1">{{ b.open_count }}</span></td>
+                                    <td><span class="badge bg-light text-dark border">{{ b.primary_failure_domain }}</span></td>
+                                    <td>
+                                        {% if b.is_high_risk %}
+                                            <span class="badge bg-danger text-white">Elevated</span>
+                                        {% else %}
+                                            <span class="badge bg-success text-white">Normal</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Asset Degradation & MTBF Tracker -->
+        <div class="col-lg-6">
+            <div class="card card-cf p-4 h-100">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-cpu text-primary me-2"></i> Infrastructure Asset Health &amp; MTBF</h5>
+                {% if asset_health %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Asset ID</th>
+                                    <th>Asset Name</th>
+                                    <th>Failures</th>
+                                    <th>MTBF (Days)</th>
+                                    <th>Health Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in asset_health %}
+                                    <tr>
+                                        <td class="fw-bold text-success">{{ a.asset.asset_id }}</td>
+                                        <td>
+                                            <div class="fw-semibold text-dark">{{ a.asset.name }}</div>
+                                            <div class="text-xs text-muted">{{ a.asset.category }}</div>
+                                        </td>
+                                        <td class="fw-bold text-dark">{{ a.failure_count }}</td>
+                                        <td>
+                                            {% if a.mtbf_days %}
+                                                <span class="fw-semibold text-primary">{{ a.mtbf_days }} days</span>
+                                            {% else %}
+                                                <span class="text-muted small">Single incident</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if a.health_status == 'CRITICAL_REPLACE' %}
+                                                <span class="badge bg-danger text-white">Replace Needed</span>
+                                            {% elif a.health_status == 'NEEDS_OVERHAUL' %}
+                                                <span class="badge bg-warning text-dark">Overhaul Due</span>
+                                            {% else %}
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle">Stable</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted small">No asset breakdown history logged yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Department Workload & SLA Performance Benchmarks -->
+    <div class="card card-cf p-4 mb-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-clock-history text-secondary me-2"></i> Department Resolution Benchmarks &amp; Bottlenecks</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Delegated</th>
+                        <th>Active Workload</th>
+                        <th>SLA Breaches</th>
+                        <th>Average Turnaround</th>
+                        <th>Operational Health</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in dept_performance %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ d.department.name }} ({{ d.department.code }})</td>
+                            <td class="fw-bold">{{ d.total_assigned }}</td>
+                            <td><span class="badge bg-warning-subtle text-dark px-2 py-1">{{ d.open_workload }} active</span></td>
+                            <td>
+                                {% if d.sla_breaches > 0 %}
+                                    <span class="badge bg-danger text-white">{{ d.sla_breaches }} Breaches</span>
+                                {% else %}
+                                    <span class="badge bg-success-subtle text-success">0 Breaches</span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold text-primary">{{ d.avg_turnaround_hrs }} hours</td>
+                            <td>
+                                {% if d.sla_breaches > 0 %}
+                                    <span class="text-danger small fw-semibold"><i class="bi bi-exclamation-triangle-fill"></i> Bottleneck</span>
+                                {% else %}
+                                    <span class="text-success small fw-semibold"><i class="bi bi-check-circle-fill"></i> On Schedule</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Model Registry &amp; Settings | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="badge badge-role-admin px-3 py-1 mb-2">Machine Learning Registry</span>
+            <h2 class="fw-bold text-dark mb-1">AI Model Versions &amp; Performance</h2>
+            <p class="text-muted small mb-0">Track active neural weights, confusion matrices, and inference thresholds</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-cf-outline">
+            <i class="bi bi-arrow-left me-1"></i> Operations Dashboard
+        </a>
+    </div>
+
+    <div class="card card-cf p-4 mb-4">
+        <h5 class="fw-bold text-dark mb-3">Active Deep Learning Architectures</h5>
+
+        {% if models %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Model Name</th>
+                            <th>Version</th>
+                            <th>Architecture Type</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Active Status</th>
+                            <th>Trained Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in models %}
+                            <tr>
+                                <td class="fw-bold text-dark">{{ m.model_name }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ m.version_tag }}</span></td>
+                                <td class="small">{{ m.get_model_type_display }}</td>
+                                <td class="fw-bold text-success">{{ m.accuracy|floatformat:2 }} ({% widthratio m.accuracy 1 100 %}%)</td>
+                                <td class="small">{{ m.precision|floatformat:2 }}</td>
+                                <td class="small">{{ m.recall|floatformat:2 }}</td>
+                                <td class="fw-bold text-primary">{{ m.f1_score|floatformat:2 }}</td>
+                                <td>
+                                    {% if m.is_active %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                            <i class="bi bi-check-circle-fill"></i> In Production
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-subtle text-secondary px-2 py-1">Archived</span>
+                                    {% endif %}
+                                </td>
+                                <td class="small text-muted">{{ m.trained_at|date:"M d, Y H:i" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted small">No AI models registered in database yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Architectural Overview Card -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card card-cf p-4 h-100">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-cpu text-success me-1"></i> Feature Embedding Pipeline</h6>
+                <p class="text-secondary small mb-2">
+                    Visual feature extraction pipeline converts input imagery into a 256-dimensional unit-normalized embedding vector capturing:
+                </p>
+                <ul class="text-secondary small mb-0">
+                    <li>Multi-scale RGB and HSV color space histograms</li>
+                    <li>$4 \times 4$ spatial grid spatial color moments</li>
+                    <li>Sobel spatial gradient and edge magnitude distributions</li>
+                    <li>Laplacian high-frequency texture roughness energy</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card card-cf p-4 h-100">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-check text-primary me-1"></i> Automated Priority &amp; SLA Guardrails</h6>
+                <p class="text-secondary small mb-2">
+                    Safety escalation engine operates on composite numerical risk scores (1.0 to 10.0):
+                </p>
+                <ul class="text-secondary small mb-0">
+                    <li><strong class="text-danger">Critical (&ge; 8.5):</strong> 4-Hour Emergency SLA (Life-safety, electrical sparks, flooding)</li>
+                    <li><strong class="text-warning">High (6.5 &ndash; 8.4):</strong> 12-Hour Urgent SLA (Lab/Auditorium disruptions)</li>
+                    <li><strong class="text-dark">Medium (4.5 &ndash; 6.4):</strong> 24-Hour Standard SLA (Classroom furniture, general leaks)</li>
+                    <li><strong class="text-success">Low (&lt; 4.5):</strong> 48-Hour Routine SLA (Aesthetic maintenance, dry clutter)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

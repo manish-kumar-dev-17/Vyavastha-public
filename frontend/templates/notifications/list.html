@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications Inbox | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold text-dark mb-1">Notifications &amp; Alerts</h2>
+                    <p class="text-muted small mb-0">Stay updated with work orders, status changes, and repair verifications</p>
+                </div>
+            </div>
+
+            <div class="card card-cf p-4">
+                {% if notifications %}
+                    <div class="list-group list-group-flush">
+                        {% for n in notifications %}
+                            <div class="list-group-item py-3 px-0 border-bottom">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <h6 class="mb-1 fw-bold text-dark">
+                                        <i class="bi bi-bell-fill text-success me-2"></i> {{ n.title }}
+                                    </h6>
+                                    <small class="text-muted">{{ n.created_at|timesince }} ago</small>
+                                </div>
+                                <p class="mb-1 text-secondary small">{{ n.message }}</p>
+                                {% if n.ticket %}
+                                    <a href="{% url 'issue_detail' n.ticket.ticket_id %}" class="btn btn-sm btn-outline-success mt-2">
+                                        View Ticket {{ n.ticket.ticket_id }}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-bell-slash fs-1 d-block mb-2 text-secondary"></i>
+                        <p class="mb-0">You have no new notifications.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

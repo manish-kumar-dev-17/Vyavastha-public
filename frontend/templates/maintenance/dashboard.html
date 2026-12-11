@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Maintenance Technician Workbench | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge badge-role-maintenance px-3 py-1">Technician Workbench</span>
+                <span class="text-muted small">&bull; Employee ID: {{ user.roll_or_staff_id|default:'N/A' }}</span>
+                {% if user.department %}
+                    <span class="text-muted small">&bull; {{ user.department.name }}</span>
+                {% endif %}
+            </div>
+            <h2 class="fw-bold text-dark mb-0">Welcome, {{ user.get_full_name|default:user.username }}</h2>
+        </div>
+        <div>
+            <a href="{% url 'maintenance_history' %}" class="btn btn-cf-outline">
+                <i class="bi bi-clock-history me-1"></i> My Completed Work History
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Stats Tiles -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card card-cf p-3 border-warning">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-warning small fw-semibold">Pending Acceptance</span>
+                    <i class="bi bi-inbox-fill text-warning"></i>
+                </div>
+                <div class="h3 fw-bold text-dark mb-0">{{ assigned_count }}</div>
+                <div class="text-xs text-muted mt-1 small">Awaiting technician acceptance</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-cf p-3 border-primary">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-primary small fw-semibold">Active In Progress</span>
+                    <i class="bi bi-tools text-primary"></i>
+                </div>
+                <div class="h3 fw-bold text-dark mb-0">{{ in_progress_count }}</div>
+                <div class="text-xs text-muted mt-1 small">Under physical repair</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-cf p-3 border-info">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-info small fw-semibold">Awaiting Verification</span>
+                    <i class="bi bi-camera-check-fill text-info"></i>
+                </div>
+                <div class="h3 fw-bold text-dark mb-0">{{ completed_count }}</div>
+                <div class="text-xs text-muted mt-1 small">Submitted to reporter for review</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-cf p-3 border-danger">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-danger small fw-semibold">Reopened Jobs</span>
+                    <i class="bi bi-arrow-counterclockwise text-danger"></i>
+                </div>
+                <div class="h3 fw-bold text-dark mb-0">{{ reopened_count }}</div>
+                <div class="text-xs text-muted mt-1 small">Requires follow-up repair</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Orders List Table -->
+    <div class="card card-cf p-4">
+        <h5 class="fw-bold text-dark mb-3">Facility Work Orders Queue</h5>
+
+        {% if assigned_tickets %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Issue Title</th>
+                            <th>Category</th>
+                            <th>Building &amp; Room</th>
+                            <th>Priority / SLA</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in assigned_tickets %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'work_order_detail' ticket.ticket_id %}" class="fw-bold text-success text-decoration-none">
+                                        {{ ticket.ticket_id }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ ticket.title }}</div>
+                                    <div class="text-xs text-muted text-truncate" style="max-width: 280px;">{{ ticket.description }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">{{ ticket.category }}</span>
+                                </td>
+                                <td>
+                                    <div class="small fw-semibold">{{ ticket.building.name }}</div>
+                                    <div class="text-xs text-muted">{{ ticket.location.room_or_area }}</div>
+                                </td>
+                                <td>
+                                    <div class="severity-{{ ticket.severity|lower }} fw-bold small">
+                                        <i class="bi bi-circle-fill" style="font-size: 8px;"></i> {{ ticket.severity }} ({{ ticket.priority_score }}/10)
+                                    </div>
+                                    <div class="text-xs text-muted">
+                                        Due: {{ ticket.deadline|date:"M d, H:i"|default:'Standard SLA' }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-status-{{ ticket.status|slugify }} px-2 py-1">
+                                        {{ ticket.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{% url 'work_order_detail' ticket.ticket_id %}" class="btn btn-sm btn-cf-primary">
+                                        Open Work Order
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-check-circle-fill fs-1 text-success d-block mb-2"></i>
+                <h6 class="fw-bold text-dark">No Active Work Orders Pending</h6>
+                <p class="small text-secondary mb-0">All maintenance tasks in your queue are up to date.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,413 @@
+{% extends 'base.html' %}
+
+{% block title %}Report Campus Issue | CampusFix{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-10">
+            <div class="card card-cf p-4 p-md-5">
+                <div class="mb-4 pb-3 border-bottom">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-semibold mb-2">
+                        <i class="bi bi-camera-fill me-1"></i> Visual Issue Submission
+                    </span>
+                    <h2 class="fw-bold text-dark mb-1">Report Infrastructure Problem</h2>
+                    <p class="text-muted small mb-0">
+                        Upload photographic evidence and exact location. Our AI engine will classify the failure category, estimate safety severity, and dispatch maintenance technicians.
+                    </p>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" id="issueForm">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger py-2 small">
+                            {% for error in form.non_field_errors %}
+                                <div><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <!-- 1. Photographic Evidence (Primary AI input) -->
+                    <div class="card bg-light border p-3 mb-4">
+                        <label class="form-label fw-bold text-dark small text-uppercase mb-1" style="letter-spacing: 0.5px;">
+                            <i class="bi bi-image text-success me-1"></i> 1. Photographic Evidence *
+                        </label>
+                        <p class="text-muted small mb-3">Snap or upload a clear photo of the damage, leak, or electrical fault.</p>
+                        
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-7">
+                                {{ form.image }}
+                                {% if form.image.errors %}
+                                    <div class="text-danger small mt-1">{{ form.image.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text small mt-1">Accepted formats: JPG, PNG, WEBP (Max: 10 MB).</div>
+                            </div>
+                            <div class="col-md-5 text-center">
+                                <div id="imagePreviewContainer" class="border rounded bg-white p-2 d-none">
+                                    <img id="imagePreview" src="#" alt="Uploaded Evidence" class="img-fluid rounded" style="max-height: 180px; object-fit: contain;">
+                                    <div class="text-xs text-muted mt-1 small"><i class="bi bi-check2-circle text-success"></i> Visual preview loaded</div>
+                                </div>
+                                <div id="noPreviewPlaceholder" class="border rounded bg-white py-4 text-muted small">
+                                    <i class="bi bi-camera fs-2 text-secondary d-block mb-1"></i>
+                                    No photograph selected yet
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Issue Details -->
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                            Issue Title *
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="text-danger small mt-1">{{ form.title.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                            Detailed Description *
+                        </label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="text-danger small mt-1">{{ form.description.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- 3. Campus Location -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.building.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                                Campus Building / Block *
+                            </label>
+                            {{ form.building }}
+                            {% if form.building.errors %}
+                                <div class="text-danger small mt-1">{{ form.building.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-2">
+                            <label for="{{ form.floor.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                                Floor *
+                            </label>
+                            {{ form.floor }}
+                            {% if form.floor.errors %}
+                                <div class="text-danger small mt-1">{{ form.floor.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <label for="{{ form.room_or_area.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                                Room or Area *
+                            </label>
+                            {{ form.room_or_area }}
+                            {% if form.room_or_area.errors %}
+                                <div class="text-danger small mt-1">{{ form.room_or_area.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Hidden Live GPS Coordinates -->
+                    <input type="hidden" name="user_lat" id="id_user_lat" value="">
+                    <input type="hidden" name="user_lng" id="id_user_lng" value="">
+
+                    <!-- Live Campus GPS Verification Status -->
+                    <div id="gpsStatusBox" class="alert alert-secondary py-2 px-3 small d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div id="gpsStatusText">
+                            <i class="bi bi-geo-alt me-1"></i> Checking your live device GPS location against Bangalore Technological Institute...
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-dark" id="retryGpsBtn">
+                            <i class="bi bi-crosshair me-1"></i> Verify GPS
+                        </button>
+                    </div>
+
+                    <!-- 4. Asset & Category (Optional) -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.asset_id.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                                Infrastructure Asset ID (Optional)
+                            </label>
+                            {{ form.asset_id }}
+                            <div class="form-text small">E.g., barcode or label on equipment: AST-ELEC-101</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.category.id_for_label }}" class="form-label fw-semibold small text-secondary">
+                                Issue Category (Optional Manual Override)
+                            </label>
+                            {{ form.category }}
+                            <div class="form-text small">Leave unselected to let MobileNetV2 classify automatically.</div>
+                        </div>
+                    </div>
+
+                    <div id="outsideAlertBanner" class="alert alert-danger border-danger shadow-sm {% if not outside_building_alert %}d-none{% endif %} mb-4" role="alert">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-geo-alt-fill fs-4 text-danger mt-1"></i>
+                            <div>
+                                <div class="fw-bold" id="outsideAlertTitle">
+                                    Outside College Building Detected &mdash; Please upload the complaint inside the college building only.
+                                </div>
+                                <ul id="outsideAlertReasons" class="mb-0 mt-1 small ps-3">
+                                    {% if outside_building_alert %}
+                                        {% for r in outside_building_alert.reasons %}
+                                            <li>{{ r }}</li>
+                                        {% endfor %}
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a href="{% url 'student_dashboard' %}" class="btn btn-cf-outline">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-cf-primary px-4" id="submitIssueBtn">
+                            <i class="bi bi-send-check me-1"></i> Submit &amp; Run AI Engine
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Outside College Building Modal Message Box -->
+<div class="modal fade" id="outsideBuildingModal" tabindex="-1" aria-labelledby="outsideBuildingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-danger shadow-lg">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title fw-bold" id="outsideBuildingModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Location Outside College Building
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="fw-bold text-dark fs-6 mb-2" id="outsideModalMessage">
+                    Please upload the complaint inside the college building only.
+                </p>
+                <p class="text-muted small mb-2">
+                    Complaints from outside the academic building (such as the canteen, parking area, gate, or outdoor grounds) cannot be submitted here.
+                </p>
+                <ul id="outsideModalReasons" class="small text-danger bg-danger-subtle border border-danger-subtle rounded p-3 ps-4 mb-0">
+                    {% if outside_building_alert %}
+                        {% for r in outside_building_alert.reasons %}
+                            <li>{{ r }}</li>
+                        {% endfor %}
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-danger fw-semibold px-4" data-bs-dismiss="modal">
+                    OK, I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let isOutsideBlocked = {% if outside_building_alert %}true{% else %}false{% endif %};
+let allowDirectSubmit = false;
+let gpsState = 'pending'; // 'pending' | 'granted' | 'denied'
+
+function updateGpsBanner(state, text, badgeClass) {
+    const box = document.getElementById('gpsStatusBox');
+    const label = document.getElementById('gpsStatusText');
+    if (!box || !label) return;
+    box.className = `alert ${badgeClass} py-2 px-3 small d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3`;
+    label.innerHTML = text;
+}
+
+function captureDeviceGps(showPopup = true) {
+    if (!navigator.geolocation) {
+        gpsState = 'denied';
+        updateGpsBanner('denied', '<i class="bi bi-exclamation-circle me-1"></i> Browser geolocation is unsupported. Location cannot be verified.', 'alert-warning');
+        return;
+    }
+    updateGpsBanner('pending', '<i class="bi bi-arrow-repeat me-1"></i> Verifying your current GPS location against Bangalore Technological Institute...', 'alert-secondary');
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            gpsState = 'granted';
+            document.getElementById('id_user_lat').value = pos.coords.latitude.toFixed(6);
+            document.getElementById('id_user_lng').value = pos.coords.longitude.toFixed(6);
+            runLocationValidationCheck(showPopup).then(ok => {
+                if (ok) {
+                    updateGpsBanner('granted', '<i class="bi bi-check-circle-fill me-1"></i> Device GPS verified inside Bangalore Technological Institute.', 'alert-success');
+                } else {
+                    updateGpsBanner('granted', '<i class="bi bi-x-circle-fill me-1"></i> Device GPS is outside Bangalore Technological Institute building.', 'alert-danger');
+                }
+            });
+        },
+        function(err) {
+            gpsState = 'denied';
+            document.getElementById('id_user_lat').value = '';
+            document.getElementById('id_user_lng').value = '';
+            updateGpsBanner('denied', '<i class="bi bi-shield-exclamation me-1"></i> Location permission is required to verify you are inside Bangalore Technological Institute. Click <strong>Allow</strong> when prompted.', 'alert-warning');
+            if (showPopup) {
+                showOutsideMessageBox(
+                    'Please upload the complaint inside the college building only.',
+                    ['Device location permission was denied or unavailable. Please enable browser Location access so we can verify you are inside Bangalore Technological Institute.']
+                );
+            }
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+}
+
+function showOutsideMessageBox(message, reasons) {
+    isOutsideBlocked = true;
+    const banner = document.getElementById('outsideAlertBanner');
+    const bannerTitle = document.getElementById('outsideAlertTitle');
+    const bannerReasons = document.getElementById('outsideAlertReasons');
+    const modalMsg = document.getElementById('outsideModalMessage');
+    const modalReasons = document.getElementById('outsideModalReasons');
+
+    bannerTitle.textContent = "Outside College Building Detected — " + message;
+    modalMsg.textContent = message;
+
+    bannerReasons.innerHTML = '';
+    modalReasons.innerHTML = '';
+    (reasons || []).forEach(r => {
+        const li1 = document.createElement('li');
+        li1.textContent = r;
+        bannerReasons.appendChild(li1);
+        const li2 = document.createElement('li');
+        li2.textContent = r;
+        modalReasons.appendChild(li2);
+    });
+
+    banner.classList.remove('d-none');
+    const modalEl = document.getElementById('outsideBuildingModal');
+    if (window.bootstrap && modalEl) {
+        const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        modal.show();
+    } else {
+        alert(message);
+    }
+}
+
+function clearOutsideWarning() {
+    isOutsideBlocked = false;
+    document.getElementById('outsideAlertBanner').classList.add('d-none');
+}
+
+async function runLocationValidationCheck(showPopupOnFail = true) {
+    const fd = new FormData();
+    const imgInput = document.getElementById('issue_image_input');
+    if (imgInput && imgInput.files && imgInput.files[0]) {
+        fd.append('image', imgInput.files[0]);
+    }
+    const titleEl = document.getElementById('id_title');
+    const descEl = document.getElementById('id_description');
+    const roomEl = document.getElementById('id_room_or_area');
+    const bldgEl = document.getElementById('id_building');
+    const latEl = document.getElementById('id_user_lat');
+    const lngEl = document.getElementById('id_user_lng');
+
+    fd.append('title', titleEl ? titleEl.value : '');
+    fd.append('description', descEl ? descEl.value : '');
+    fd.append('room_or_area', roomEl ? roomEl.value : '');
+    fd.append('building', bldgEl ? bldgEl.value : '');
+    if (latEl && latEl.value) fd.append('user_lat', latEl.value);
+    if (lngEl && lngEl.value) fd.append('user_lng', lngEl.value);
+
+    try {
+        const csrfInput = document.querySelector('[name=csrfmiddlewaretoken]');
+        const headers = csrfInput ? { 'X-CSRFToken': csrfInput.value } : {};
+        const res = await fetch('/api/v1/ai/check-location/', {
+            method: 'POST',
+            headers: headers,
+            body: fd
+        });
+        if (!res.ok) {
+            return true;
+        }
+        const data = await res.json();
+        if (data.is_allowed === false) {
+            if (showPopupOnFail) {
+                showOutsideMessageBox(data.message, data.reasons);
+            }
+            return false;
+        } else {
+            clearOutsideWarning();
+            return true;
+        }
+    } catch (err) {
+        console.error('Location check error:', err);
+        return true;
+    }
+}
+
+// Dynamic Image Preview + Live Outdoor Location Check on File Select
+document.getElementById('issue_image_input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            document.getElementById('imagePreview').src = event.target.result;
+            document.getElementById('imagePreviewContainer').classList.remove('d-none');
+            document.getElementById('noPreviewPlaceholder').classList.add('d-none');
+        };
+        reader.readAsDataURL(file);
+        runLocationValidationCheck(true);
+    }
+});
+
+// Live check when user enters room/title/description
+['id_room_or_area', 'id_title', 'id_description'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+        el.addEventListener('change', () => runLocationValidationCheck(true));
+    }
+});
+
+// Intercept form submission to guarantee message box before submitting
+document.getElementById('issueForm').addEventListener('submit', async function(e) {
+    if (allowDirectSubmit) return;
+    e.preventDefault();
+    if (gpsState === 'denied' || (!document.getElementById('id_user_lat').value && navigator.geolocation)) {
+        captureDeviceGps(true);
+        return;
+    }
+    const ok = await runLocationValidationCheck(true);
+    if (ok) {
+        allowDirectSubmit = true;
+        this.submit();
+    }
+});
+
+// Trigger live GPS check on page load and retry button
+document.addEventListener('DOMContentLoaded', function() {
+    const retryBtn = document.getElementById('retryGpsBtn');
+    if (retryBtn) {
+        retryBtn.addEventListener('click', () => captureDeviceGps(true));
+    }
+    {% if outside_building_alert %}
+    const modalEl = document.getElementById('outsideBuildingModal');
+    if (window.bootstrap && modalEl) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+    {% else %}
+    captureDeviceGps(true);
+    {% endif %}
+});
+
+// Dynamic location autofill when building is selected
+document.getElementById('id_building').addEventListener('change', function() {
+    const buildingId = this.value;
+    if (buildingId) {
+        fetch(`/api/locations/${buildingId}/`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.locations && data.locations.length > 0) {
+                    console.log(`Found ${data.locations.length} existing locations in this building.`);
+                }
+            })
+            .catch(err => console.error(err));
+    }
+});
+</script>
+{% endblock %}

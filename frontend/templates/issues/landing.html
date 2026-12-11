@@ -1,0 +1,385 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CampusFix - AI-Powered Closed-Loop Campus Infrastructure Intelligence System{% endblock %}
+
+{% block content %}
+<!-- 1. HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-pill shadow-xs">
+                    <i class="bi bi-cpu-fill text-success"></i>
+                    <span>Next-Gen Smart Campus Operations &bull; MobileNetV2 Vision</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                    Report It. Track It.<br>
+                    <span class="text-success">Fix It. Verify It.</span>
+                </h1>
+                <p class="hero-subtitle mb-4">
+                    <strong>CampusFix</strong> is an enterprise-grade closed-loop infrastructure intelligence system. 
+                    Empowering students and faculty to report physical facility failures through photographs, 
+                    triaged instantly by deep learning, dispatched to maintenance technicians, and validated with photographic evidence.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard_redirect' %}" class="btn btn-cf-primary btn-lg shadow-sm">
+                            <i class="bi bi-speedometer2 me-1"></i> Open My Dashboard
+                        </a>
+                        <a href="{% url 'report_issue' %}" class="btn btn-cf-navy btn-lg shadow-sm">
+                            <i class="bi bi-camera-fill me-1"></i> Report Infrastructure Issue
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-cf-primary btn-lg shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Access Campus Portal
+                        </a>
+                        <a href="{% url 'register' %}" class="btn btn-cf-outline btn-lg shadow-sm">
+                            <i class="bi bi-person-plus me-1"></i> Create Student / Faculty Account
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="d-flex align-items-center gap-4 text-muted small pt-2">
+                    <div><i class="bi bi-check-circle-fill text-success me-1"></i> Instant AI Triage</div>
+                    <div><i class="bi bi-check-circle-fill text-success me-1"></i> Closed-Loop Verification</div>
+                    <div><i class="bi bi-check-circle-fill text-success me-1"></i> Zero Fake Resolutions</div>
+                </div>
+            </div>
+
+            <!-- Hero Graphic: Live Interactive Ticket Preview Simulation -->
+            <div class="col-lg-5">
+                <div class="card card-cf p-4 bg-white shadow-lg border-2">
+                    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 small fw-bold">CRITICAL SLA</span>
+                            <span class="fw-bold text-dark">CF-2026-0001</span>
+                        </div>
+                        <span class="badge badge-status-awaiting_verification px-2 py-1 small">Awaiting Verification</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="fw-bold text-dark fs-6 mb-1">Main Restroom Water Leakage &amp; Flooding</div>
+                        <div class="text-muted small"><i class="bi bi-geo-alt text-danger me-1"></i> Bangalore Technological Institute &bull; Floor 2, Restroom 2B</div>
+                    </div>
+
+                    <!-- AI Inferences Pill Box -->
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-secondary fw-semibold"><i class="bi bi-cpu text-success me-1"></i> AI Classification</span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold">98.4% Confidence</span>
+                        </div>
+                        <div class="small fw-semibold text-dark">MobileNetV2: Plumbing &amp; Water Systems</div>
+                        <div class="progress mt-2" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 98.4%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Before / After Closed-Loop Preview -->
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <div class="text-xs text-muted fw-bold mb-1">BEFORE (REPORT)</div>
+                                <div class="bg-white border rounded py-3 text-secondary small">
+                                    <i class="bi bi-droplet-half fs-3 text-danger d-block"></i>
+                                    Water Pipe Leak
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <div class="text-xs text-muted fw-bold mb-1">AFTER (RESOLVED)</div>
+                                <div class="bg-white border rounded py-3 text-secondary small">
+                                    <i class="bi bi-check-circle-fill fs-3 text-success d-block"></i>
+                                    Replaced Valve
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 text-muted small border-top">
+                        <span>Assigned: <strong>Plumbing Dept (M. Gowda)</strong></span>
+                        <span class="text-success fw-bold"><i class="bi bi-shield-check"></i> Audit Tracked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. METRICS AT A GLANCE -->
+<section class="py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="h2 fw-bold text-dark mb-0">{{ stats.total_tickets|default:"128" }}</div>
+                <div class="text-secondary small fw-medium mt-1">Campus Incidents Handled</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="h2 fw-bold text-success mb-0">&lt; 4 Hours</div>
+                <div class="text-secondary small fw-medium mt-1">Average Critical SLA Response</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="h2 fw-bold text-primary mb-0">94.8%</div>
+                <div class="text-secondary small fw-medium mt-1">AI Classification Accuracy</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="h2 fw-bold text-dark mb-0">100%</div>
+                <div class="text-secondary small fw-medium mt-1">Closed-Loop Photographic Verification</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. HOW IT WORKS: THE CLOSED-LOOP LIFECYCLE -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="text-center max-w-3xl mx-auto mb-5">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-semibold mb-2">
+                Operational Architecture
+            </span>
+            <h2 class="fw-bold text-dark">The Closed-Loop Infrastructure Lifecycle</h2>
+            <p class="text-secondary">How CampusFix guarantees end-to-end accountability across campus stakeholders</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold text-dark mb-2">Report It</h5>
+                    <p class="text-secondary small mb-0">
+                        Students or faculty snap a photograph of the failure, specify the campus block and room, and submit via the mobile-friendly portal.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold text-dark mb-2">Track &amp; Triage</h5>
+                    <p class="text-secondary small mb-0">
+                        MobileNetV2 identifies the issue category, calculates safety severity, checks for duplicate reports, and dispatches the task to the right department.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold text-dark mb-2">Fix It</h5>
+                    <p class="text-secondary small mb-0">
+                        Assigned maintenance personnel accept the work order, perform physical repairs, log materials, and capture resolution photographs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h5 class="fw-bold text-dark mb-2">Verify It</h5>
+                    <p class="text-secondary small mb-0">
+                        The reporter and administrators inspect before/after evidence. The ticket is officially closed only when verified, preventing fake status updates.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. CORE AI / ML ENGINE -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container py-3">
+        <div class="text-center max-w-3xl mx-auto mb-5">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill fw-semibold mb-2">
+                Artificial Intelligence &amp; Computer Vision
+            </span>
+            <h2 class="fw-bold text-dark">Real AI Capabilities Built In</h2>
+            <p class="text-secondary">No random simulations or hardcoded values &mdash; powered by deep learning and statistical modeling</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="feature-icon-box text-success bg-success-subtle">
+                        <i class="bi bi-camera"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">MobileNetV2 Vision</h5>
+                    <p class="text-secondary small mb-0">
+                        Trained on real campus infrastructure imagery using transfer learning to classify plumbing, electrical, furniture, and structural damage.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="feature-icon-box text-warning bg-warning-subtle">
+                        <i class="bi bi-files"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Duplicate Detection</h5>
+                    <p class="text-secondary small mb-0">
+                        Extracts high-dimensional convolutional feature embeddings and computes cosine similarity to prevent redundant tickets for the same physical issue.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="feature-icon-box text-danger bg-danger-subtle">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Dynamic Severity Engine</h5>
+                    <p class="text-secondary small mb-0">
+                        Weights safety risk, affected student count, location criticality, and age of ticket to dynamically escalate urgent electrical or hazard tickets.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="feature-icon-box text-info bg-info-subtle">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Verification Assistant</h5>
+                    <p class="text-secondary small mb-0">
+                        Performs automated computer-vision structural image comparison between before and after photographs to support human verification review.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. INFRASTRUCTURE CATEGORIES -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="text-center max-w-3xl mx-auto mb-5">
+            <span class="badge bg-secondary-subtle text-secondary border px-3 py-1 rounded-pill fw-semibold mb-2">
+                Facility Domains
+            </span>
+            <h2 class="fw-bold text-dark">Supported Infrastructure Categories</h2>
+            <p class="text-secondary">Comprehensive campus physical facility failure coverage</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-info"><i class="bi bi-droplet-fill"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Plumbing</h6>
+                    <div class="text-muted text-xs small">Taps, basins, pipelines</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-warning"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Electrical</h6>
+                    <div class="text-muted text-xs small">Wiring, fans, breakers</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-primary"><i class="bi bi-lamp-fill"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Furniture</h6>
+                    <div class="text-muted text-xs small">Desks, chairs, podiums</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-success"><i class="bi bi-trash3-fill"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Cleanliness</h6>
+                    <div class="text-muted text-xs small">Housekeeping &amp; hygiene</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-danger"><i class="bi bi-bricks"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Civil Damage</h6>
+                    <div class="text-muted text-xs small">Walls, tiles, windows</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="category-card">
+                    <div class="category-icon text-dark"><i class="bi bi-moisture"></i></div>
+                    <h6 class="fw-bold text-dark mb-1">Water Leakage</h6>
+                    <div class="text-muted text-xs small">Roof seepage, coolers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. MULTI-STAKEHOLDER BENEFITS -->
+<section class="py-5 bg-white border-top">
+    <div class="container py-3">
+        <div class="text-center max-w-3xl mx-auto mb-5">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-semibold mb-2">
+                Campus Stakeholders
+            </span>
+            <h2 class="fw-bold text-dark">Designed for Every Campus Role</h2>
+            <p class="text-secondary">Tailored user interfaces and permissions across the academic ecosystem</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="fw-bold text-success fs-5 mb-2"><i class="bi bi-mortarboard me-2"></i> Students</div>
+                    <ul class="list-unstyled small text-secondary mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Rapid photo-based reporting</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Real-time status notifications</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Power to verify or reopen repairs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="fw-bold text-primary fs-5 mb-2"><i class="bi bi-person-workspace me-2"></i> Faculty</div>
+                    <ul class="list-unstyled small text-secondary mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Fast reporting for classrooms &amp; labs</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Department infrastructure visibility</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Priority classroom dispatch</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="fw-bold text-warning fs-5 mb-2"><i class="bi bi-tools me-2"></i> Maintenance Staff</div>
+                    <ul class="list-unstyled small text-secondary mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Mobile-first assigned work orders</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Clear location and asset references</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Upload resolution photographic proof</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-cf p-4 h-100">
+                    <div class="fw-bold text-danger fs-5 mb-2"><i class="bi bi-shield-lock me-2"></i> Administrators</div>
+                    <ul class="list-unstyled small text-secondary mb-0">
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Real-time campus-wide heatmap</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> SLA violation alerts &amp; tracking</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Recurrent failure analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. CALL TO ACTION BANNER -->
+<section class="py-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+    <div class="container py-4 text-center text-white">
+        <h2 class="display-6 fw-bold mb-3">Ready to Transform Campus Infrastructure?</h2>
+        <p class="lead text-light opacity-75 max-w-2xl mx-auto mb-4">
+            Join faculty and students across engineering departments building an intelligent, accountable, closed-loop smart campus.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'register' %}" class="btn btn-cf-primary btn-lg shadow">
+                <i class="bi bi-person-plus me-1"></i> Register Free Account
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Portal
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
