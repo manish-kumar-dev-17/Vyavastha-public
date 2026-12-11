@@ -116,6 +116,10 @@ python tests\test_full_system_integration.py
 
 ## 7. Production Deployment (Render / Railway / VPS)
 
+To deploy a publicly accessible instance on Render:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/manish-kumar-dev-17/Vyavastha-public)
+
 1. Set `DJANGO_SETTINGS_MODULE=config.settings_prod` in your environment.
 2. Provide `DJANGO_SECRET_KEY` and `DATABASE_URL` (PostgreSQL connection string).
 3. The included `Procfile` executes:
