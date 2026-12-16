@@ -2,9 +2,11 @@ import os
 import sys
 import django
 from PIL import Image
+from pathlib import Path
 
 # Setup Django environment
-sys.path.insert(0, r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\backend')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 
@@ -13,8 +15,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from accounts.models import User, Department
 from issues.models import IssueTicket, Building, CampusLocation, AIPrediction
 
-AI_ROOT = r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\ai_engine'
-sys.path.insert(0, AI_ROOT)
+AI_ROOT = PROJECT_ROOT / 'ai_engine'
+sys.path.insert(0, str(AI_ROOT))
 from preprocessing.preprocessor import extract_visual_features, load_and_preprocess_image
 from inference.classifier import predict_category
 from inference.severity_engine import calculate_severity_and_priority

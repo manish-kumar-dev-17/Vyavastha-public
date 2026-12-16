@@ -8,7 +8,7 @@ class Command(BaseCommand):
     help = "Seeds initial campus infrastructure, departments, locations, and demo role accounts."
 
     def handle(self, *args, **options):
-        self.stdout.write("Seeding CampusFix infrastructure and demo accounts...")
+        self.stdout.write("Seeding VYAVASHTA infrastructure and demo accounts...")
 
         # 1. Departments
         departments_data = [
@@ -94,7 +94,7 @@ class Command(BaseCommand):
         admin_user, created = User.objects.get_or_create(
             username="admin",
             defaults={
-                "email": "admin@campusfix.edu",
+                "email": "admin@vyavashta.edu",
                 "role": User.ROLE_ADMIN,
                 "is_staff": True,
                 "is_superuser": True,
@@ -111,7 +111,7 @@ class Command(BaseCommand):
         student_user, created = User.objects.get_or_create(
             username="student1",
             defaults={
-                "email": "student1@campusfix.edu",
+                "email": "student1@vyavashta.edu",
                 "role": User.ROLE_STUDENT,
                 "roll_or_staff_id": "1RV21AI045",
                 "department": depts["DEPT-CSE"],
@@ -128,7 +128,7 @@ class Command(BaseCommand):
         faculty_user, created = User.objects.get_or_create(
             username="faculty1",
             defaults={
-                "email": "faculty1@campusfix.edu",
+                "email": "faculty1@vyavashta.edu",
                 "role": User.ROLE_FACULTY,
                 "roll_or_staff_id": "EMP-FAC-889",
                 "department": depts["DEPT-CSE"],
@@ -145,7 +145,7 @@ class Command(BaseCommand):
         staff_user1, created = User.objects.get_or_create(
             username="staff_elec",
             defaults={
-                "email": "elec.staff@campusfix.edu",
+                "email": "elec.staff@vyavashta.edu",
                 "role": User.ROLE_MAINTENANCE,
                 "roll_or_staff_id": "EMP-MNT-101",
                 "department": depts["DEPT-ELEC"],
@@ -162,7 +162,7 @@ class Command(BaseCommand):
         staff_user2, created = User.objects.get_or_create(
             username="staff_plumb",
             defaults={
-                "email": "plumb.staff@campusfix.edu",
+                "email": "plumb.staff@vyavashta.edu",
                 "role": User.ROLE_MAINTENANCE,
                 "roll_or_staff_id": "EMP-MNT-102",
                 "department": depts["DEPT-PLUMB"],

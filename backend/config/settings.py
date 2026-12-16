@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BASE_DIR.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-campusfix-production-quality-dev-secret-key-2026')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-vyavashta-development-secret-key-2026')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
@@ -46,7 +46,7 @@ INSTALLED_APPS = [
     # Third-party apps
     'rest_framework',
 
-    # CampusFix internal apps
+    # VYAVASHTA internal apps
     'accounts.apps.AccountsConfig',
     'issues.apps.IssuesConfig',
     'maintenance.apps.MaintenanceConfig',

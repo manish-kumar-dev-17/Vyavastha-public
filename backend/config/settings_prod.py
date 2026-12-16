@@ -1,5 +1,5 @@
 """
-Production Django Settings for CampusFix.
+Production Django Settings for VYAVASHTA.
 Optimized for deployment on Render, Railway, PythonAnywhere, or Linux VPS.
 """
 import os

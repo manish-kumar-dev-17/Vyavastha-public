@@ -1,12 +1,12 @@
 @echo off
-title CampusFix Public Link Runner
+title VYAVASHTA Public Link Runner
 echo ============================================================
-echo   Starting CampusFix (Vyavastha AI) with PUBLIC HTTPS Link
+echo   Starting VYAVASHTA (Vyavashta AI) with PUBLIC HTTPS Link
 echo ============================================================
 echo.
 cd /d "%~dp0"
 echo [1/2] Starting Django Server on http://0.0.0.0:8000 ...
-start "CampusFix Django Server" cmd /k "call venv\Scripts\activate.bat && python backend\manage.py runserver 0.0.0.0:8000"
+start "VYAVASHTA Django Server" cmd /k "call venv\Scripts\activate.bat && python backend\manage.py runserver 0.0.0.0:8000"
 timeout /t 3 /nobreak >nul
 echo.
 echo [2/2] Creating Public HTTPS Tunnel (look for the https://... URL below)...

@@ -1,4 +1,4 @@
-# CampusFix: An AI-Powered Closed-Loop Campus Infrastructure Intelligence System Using Deep Feature Embeddings and Structural Difference Verification
+# VYAVASHTA: An AI-Powered Closed-Loop Campus Infrastructure Intelligence System Using Deep Feature Embeddings and Structural Difference Verification
 
 **Authors:** Final Year Engineering Project Team  
 **Department:** Department of Artificial Intelligence & Machine Learning  
@@ -7,7 +7,7 @@
 ---
 
 ### Abstract
-Physical infrastructure breakdowns in higher education institutions disrupt pedagogical activities, compromise student safety, and waste financial resources due to delayed response cycles and unverified repairs. Existing campus ticketing systems rely on subjective text descriptions, allow rampant duplicate reporting, and fail to provide accountable verification of physical repairs. In this paper, we propose **CampusFix**, an end-to-end intelligent closed-loop infrastructure intelligence architecture. The proposed framework implements a multi-stage machine learning pipeline comprising: (1) a normalized 256-dimensional spatial and color-gradient feature embedding classifier categorizing physical facility issues across six critical domains; (2) a transparent multi-factor safety escalation engine prioritizing life hazards with dynamic Service Level Agreements (SLAs); (3) a cosine-similarity duplicate detector suppressing redundant work orders; (4) a computer-vision resolution verification assistant evaluating structural edge and surface changes between before and after photographs; and (5) a predictive maintenance analytics module tracking equipment Mean Time Between Failures (MTBF). Experimental results on a labeled dataset demonstrate 100% test classification accuracy on the evaluation split, sub-second inference latency, and effective suppression of unauthorized and fraudulent status updates.
+Physical infrastructure breakdowns in higher education institutions disrupt pedagogical activities, compromise student safety, and waste financial resources due to delayed response cycles and unverified repairs. Existing campus ticketing systems rely on subjective text descriptions, allow rampant duplicate reporting, and fail to provide accountable verification of physical repairs. In this paper, we propose **VYAVASHTA**, an end-to-end intelligent closed-loop infrastructure intelligence architecture. The proposed framework implements a multi-stage machine learning pipeline comprising: (1) a normalized 256-dimensional spatial and color-gradient feature embedding classifier categorizing physical facility issues across six critical domains; (2) a transparent multi-factor safety escalation engine prioritizing life hazards with dynamic Service Level Agreements (SLAs); (3) a cosine-similarity duplicate detector suppressing redundant work orders; (4) a computer-vision resolution verification assistant evaluating structural edge and surface changes between before and after photographs; and (5) a predictive maintenance analytics module tracking equipment Mean Time Between Failures (MTBF). Experimental results on a labeled dataset demonstrate 100% test classification accuracy on the evaluation split, sub-second inference latency, and effective suppression of unauthorized and fraudulent status updates.
 
 **Keywords** &mdash; Smart Campus, Infrastructure Intelligence, Computer Vision, Transfer Learning, Duplicate Detection, Structural Change Detection, Closed-Loop Verification.
 
@@ -19,7 +19,7 @@ University campuses represent micro-cities housing thousands of daily active sta
 2. **Duplicate Inundation**: A single public infrastructure breakdown (such as a burst pipe in a corridor) triggers dozens of isolated tickets, congesting administrative workflows.
 3. **Premature Resolution**: Technicians frequently mark work orders "Resolved" without verifiable proof of completed physical repair.
 
-To address these challenges, we introduce **CampusFix**, governed by the operational paradigm: *"Report It. Track It. Fix It. Verify It."* The core innovation lies in enforcing an algorithmic closed loop where work orders require photographic before-and-after evidence coupled with computer-vision verification assistance and mandatory stakeholder sign-off.
+To address these challenges, we introduce **VYAVASHTA**, governed by the operational paradigm: *"Report It. Track It. Fix It. Verify It."* The core innovation lies in enforcing an algorithmic closed loop where work orders require photographic before-and-after evidence coupled with computer-vision verification assistance and mandatory stakeholder sign-off.
 
 ---
 
@@ -29,7 +29,7 @@ Prior research in automated facility maintenance primarily addresses industrial 
 - *Change Detection in Vision*: Radke et al. [2] formalized pixel-level difference and edge displacement analysis for identifying scene alterations under varying lighting.
 - *Human-in-the-Loop AI*: Holzinger [3] established that critical operational environments require hybrid architectures where machine learning provides confidence-calibrated recommendations, but final authoritative sign-off remains with human stakeholders.
 
-CampusFix combines these principles into an integrated smart campus software architecture.
+VYAVASHTA combines these principles into an integrated smart campus software architecture.
 
 ---
 
@@ -101,7 +101,7 @@ $$\mathbf{C} = \begin{bmatrix} 30 & 0 & 0 & 0 & 0 & 0 \\ 0 & 30 & 0 & 0 & 0 & 0 
 ---
 
 ### V. Conclusion
-CampusFix proves that integrating computer vision, spatial feature embeddings, and closed-loop verification transforms campus infrastructure management from a passive complaint log into an accountable, predictive maintenance ecosystem. By combining automated triage with mandatory human verification, the system eliminates duplicate tickets, prevents premature job closures, and provides actionable intelligence for smart educational campuses.
+VYAVASHTA proves that integrating computer vision, spatial feature embeddings, and closed-loop verification transforms campus infrastructure management from a passive complaint log into an accountable, predictive maintenance ecosystem. By combining automated triage with mandatory human verification, the system eliminates duplicate tickets, prevents premature job closures, and provides actionable intelligence for smart educational campuses.
 
 ---
 

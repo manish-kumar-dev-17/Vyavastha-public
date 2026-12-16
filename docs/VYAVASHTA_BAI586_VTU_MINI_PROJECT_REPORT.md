@@ -3,7 +3,7 @@
 
 ## A MINI PROJECT REPORT (COURSE CODE: BAI586)
 ON
-### "VYAVASTHA: AN AI-POWERED CLOSED-LOOP CAMPUS INFRASTRUCTURE INTELLIGENCE AND COMPLAINT MANAGEMENT SYSTEM (CAMPUSFIX AI)"
+### "VYAVASHTA: AN AI-POWERED CLOSED-LOOP CAMPUS INFRASTRUCTURE INTELLIGENCE AND COMPLAINT MANAGEMENT SYSTEM"
 
 *Submitted in partial fulfillment for the award of the degree*  
 **BACHELOR OF ENGINEERING**  
@@ -31,7 +31,7 @@ Bengaluru, Karnataka – 560035
 
 ## CERTIFICATE
 
-This is to certify that the Mini Project (BAI586) entitled **"Vyavastha: An AI-Powered Closed-Loop Campus Infrastructure Intelligence and Complaint Management System (CampusFix AI)"**, carried out by **MANISH KUMAR [1BH24AI022]**, **MOULYA B C [1BH24AI026]**, **RAKSHITA KOMAR [1BH24AI038]**, and **THANUJA D [1BH24AI056]**, bonafide students of **Bangalore Technological Institute, Bengaluru**, in partial fulfillment for the award of **Bachelor of Engineering in Artificial Intelligence and Machine Learning** of the **Visvesvaraya Technological University, Belagavi** during the academic year **2026 – 2027**. It is certified that all corrections and suggestions indicated for the Internal Assessment have been incorporated in the report. The mini project report has been approved as it satisfies the academic requirements in respect of the Mini Project (BAI586) prescribed for the said degree.
+This is to certify that the Mini Project (BAI586) entitled **"VYAVASHTA: An AI-Powered Closed-Loop Campus Infrastructure Intelligence and Complaint Management System"**, carried out by **MANISH KUMAR [1BH24AI022]**, **MOULYA B C [1BH24AI026]**, **RAKSHITA KOMAR [1BH24AI038]**, and **THANUJA D [1BH24AI056]**, bonafide students of **Bangalore Technological Institute, Bengaluru**, in partial fulfillment for the award of **Bachelor of Engineering in Artificial Intelligence and Machine Learning** of the **Visvesvaraya Technological University, Belagavi** during the academic year **2026 – 2027**. It is certified that all corrections and suggestions indicated for the Internal Assessment have been incorporated in the report. The mini project report has been approved as it satisfies the academic requirements in respect of the Mini Project (BAI586) prescribed for the said degree.
 
 | | |
 | :--- | :--- |
@@ -49,7 +49,7 @@ This is to certify that the Mini Project (BAI586) entitled **"Vyavastha: An AI-P
 
 ## DECLARATION
 
-We, the students of **5th Semester, Third Year, Department of Artificial Intelligence and Machine Learning**, Bangalore Technological Institute, Bengaluru, hereby declare that the Mini Project work (Course Code: **BAI586**) entitled **"Vyavastha: An AI-Powered Closed-Loop Campus Infrastructure Intelligence and Complaint Management System (CampusFix AI)"** embodies the original report of our mini project work carried out under the guidance of **Mrs. Sampoorna Bhimshetty**, Assistant Professor, Department of Artificial Intelligence and Machine Learning, Bangalore Technological Institute, Bengaluru, in partial fulfillment of the requirements for the **Bachelor of Engineering Degree in Artificial Intelligence and Machine Learning** of **Visvesvaraya Technological University, Belagavi**, during the academic year **2026 – 2027**.
+We, the students of **5th Semester, Third Year, Department of Artificial Intelligence and Machine Learning**, Bangalore Technological Institute, Bengaluru, hereby declare that the Mini Project work (Course Code: **BAI586**) entitled **"VYAVASHTA: An AI-Powered Closed-Loop Campus Infrastructure Intelligence and Complaint Management System"** embodies the original report of our mini project work carried out under the guidance of **Mrs. Sampoorna Bhimshetty**, Assistant Professor, Department of Artificial Intelligence and Machine Learning, Bangalore Technological Institute, Bengaluru, in partial fulfillment of the requirements for the **Bachelor of Engineering Degree in Artificial Intelligence and Machine Learning** of **Visvesvaraya Technological University, Belagavi**, during the academic year **2026 – 2027**.
 
 We further declare that, to the best of our knowledge and belief, the work reported herein has not been submitted elsewhere in any form for the award of any other degree or diploma.
 
@@ -88,9 +88,9 @@ Finally, we thank all teaching and non-teaching staff of the Department of Artif
 
 ## ABSTRACT (ii)
 
-Physical infrastructure maintenance across modern university campuses frequently suffers from unstructured complaint channels, manual department misrouting, duplicate work-order inundation, absence of safety-hazard prioritization, and premature ticket closures lacking verifiable proof. This mini project presents **Vyavastha (CampusFix AI)**, an AI-powered, closed-loop campus infrastructure intelligence and complaint management platform engineered using Python 3.13, Django 5.2, Django REST Framework (DRF), and a normalized 15-model relational database (SQLite for development, PostgreSQL-configured for production).
+Physical infrastructure maintenance across modern university campuses frequently suffers from unstructured complaint channels, manual department misrouting, duplicate work-order inundation, absence of safety-hazard prioritization, and premature ticket closures lacking verifiable proof. This mini project presents **VYAVASHTA**, an AI-powered, closed-loop campus infrastructure intelligence and complaint management platform engineered using Python 3.13, Django 5.2, Django REST Framework (DRF), and a normalized 15-model relational database (SQLite for development, PostgreSQL-configured for production).
 
-The system enforces a strict four-stage closed-loop lifecycle—*Report It, Track & Triage, Fix It, and Verify It*—across four role-based portals (*Student, Faculty, Maintenance Staff,* and *Administrator*). Its intelligence layer comprises five modular engines: (1) a 256-dimensional visual feature extractor (RGB/HSV histograms, 4×4 spatial color moments, finite-difference gradient dynamics, and Laplacian edge-roughness histograms) paired with a scikit-learn Multi-Layer Perceptron (`MLPClassifier`) categorizing six facility domains (*Plumbing, Electrical, Furniture, Cleanliness, Infrastructure Damage,* and *Water Leakage*); (2) a weighted multi-factor severity and dynamic Service Level Agreement (SLA) escalation engine incorporating regex-based hazard keyword scanning; (3) a cosine-similarity duplicate detector combining visual embeddings with spatial location and asset metadata; (4) a before-and-after repair verification assistant that flags suspicious identical re-uploads ($\text{similarity} \ge 0.985$) and quantifies surface change; and (5) a statistical recurring-failure and Mean Time Between Failures (MTBF) predictive analytics engine. Through mandatory after-repair photographic evidence and reporter sign-off, Vyavastha bridges automated triage with verifiable maintenance accountability.
+The system enforces a strict four-stage closed-loop lifecycle—*Report It, Track & Triage, Fix It, and Verify It*—across four role-based portals (*Student, Faculty, Maintenance Staff,* and *Administrator*). Its intelligence layer comprises five modular engines: (1) a 256-dimensional visual feature extractor (RGB/HSV histograms, 4×4 spatial color moments, finite-difference gradient dynamics, and Laplacian edge-roughness histograms) paired with a scikit-learn Multi-Layer Perceptron (`MLPClassifier`) categorizing six facility domains (*Plumbing, Electrical, Furniture, Cleanliness, Infrastructure Damage,* and *Water Leakage*); (2) a weighted multi-factor severity and dynamic Service Level Agreement (SLA) escalation engine incorporating regex-based hazard keyword scanning; (3) a cosine-similarity duplicate detector combining visual embeddings with spatial location and asset metadata; (4) a before-and-after repair verification assistant that flags suspicious identical re-uploads ($\text{similarity} \ge 0.985$) and quantifies surface change; and (5) a statistical recurring-failure and Mean Time Between Failures (MTBF) predictive analytics engine. Through mandatory after-repair photographic evidence and reporter sign-off, VYAVASHTA bridges automated triage with verifiable maintenance accountability.
 
 ---
 
@@ -164,7 +164,7 @@ To enhance the technical knowledge of aspiring minds in the field of AI&ML by im
 | – | **REFERENCES** | 10 IEEE Standard References (`[1]`–`[10]`) |
 
 ### List of Figures & Tables
-- **Fig. 4.1:** Vyavastha (CampusFix AI) Multi-Layer System Architecture
+- **Fig. 4.1:** VYAVASHTA Multi-Layer System Architecture
 - **Fig. 4.2:** Closed-Loop Complaint Lifecycle & Data Flow Diagram
 - **Fig. 4.3:** Role-Based Use Case Diagram (`Student/Faculty`, `Maintenance`, `Admin`)
 - **Fig. 4.4:** Ticket State Transition Activity Diagram
@@ -172,7 +172,7 @@ To enhance the technical knowledge of aspiring minds in the field of AI&ML by im
 - **Snap 7.1:** Student Portal Dashboard Showing Closed-Loop Verification Alert (`CF-2026-0008`)
 - **Table 1.1:** Team Work Distribution Matrix
 - **Table 2.1:** Comparative Analysis of 10 IEEE Literature Papers
-- **Table 3.1:** Existing System vs. Proposed Vyavastha System
+- **Table 3.1:** Existing System vs. Proposed VYAVASHTA System
 - **Table 3.2:** Verified Hardware and Software Requirements
 - **Table 4.1:** 15 Normalized Database Models Across 5 Django Apps
 - **Table 6.1:** Automated Test Suites & Sample Verification Matrix
@@ -185,7 +185,7 @@ To enhance the technical knowledge of aspiring minds in the field of AI&ML by im
 ### 1.1 Overview
 Academic campuses comprise classrooms, specialized computing laboratories, residential hostels, libraries, auditoriums, and utility corridors. Continuous reliability of electrical power, plumbing, furniture, sanitation, and civil structures directly affects student safety and academic continuity. Traditional grievance workflows rely on scattered emails, chat messages, or physical registers where complaints lack photographic context, severity triage, and closure verification.
 
-**Vyavastha (CampusFix AI)** is a web-based, AI-powered closed-loop campus infrastructure intelligence system built with Django 5.2 and Python 3.13. It enforces a four-stage accountability loop: **Report It → Track & Triage → Fix It → Verify It**.
+**VYAVASHTA** is a web-based, AI-powered closed-loop campus infrastructure intelligence system built with Django 5.2 and Python 3.13. It enforces a four-stage accountability loop: **Report It → Track & Triage → Fix It → Verify It**.
 
 ### 1.2 Problem Statement
 Existing campus complaint mechanisms suffer from five operational bottlenecks:
@@ -223,7 +223,7 @@ Existing campus complaint mechanisms suffer from five operational bottlenecks:
 | :--- | :--- | :--- |
 | **Manish Kumar** | `1BH24AI022` | Backend Architecture, Django MVT Controllers (`issues`, `maintenance`), Authentication & RBAC Decorators, REST APIs |
 | **Moulya B C** | `1BH24AI026` | AI Feature Extraction (`preprocessor.py`), Model 1 MLP Training & Evaluation Pipeline, Synthetic Dataset Scripting |
-| **Rakshita Komar** | `1BH24AI038` | Frontend UI/UX (`campusfix.css`, Bootstrap 5 Templates, Chart.js Dashboards), Notification & Portal Workflows |
+| **Rakshita Komar** | `1BH24AI038` | Frontend UI/UX (`vyavashta.css`, Bootstrap 5 Templates, Chart.js Dashboards), Notification & Portal Workflows |
 | **Thanuja D** | `1BH24AI056` | Severity & SLA Engine, Cosine Duplicate Detector, CV Verification Assistant, MTBF Analytics, Integration Testing & Report |
 
 ---
@@ -236,64 +236,64 @@ Existing campus complaint mechanisms suffer from five operational bottlenecks:
 - *Problem:* Laboratory equipment breakdowns disrupt experiments due to reactive repair cycles.  
 - *Methodology:* Sensor/log-driven predictive failure alerts paired with automated troubleshooting workflows.  
 - *Limitation:* Tailored to specialized lab setups rather than campus-wide civil, plumbing, electrical, and cleanliness domains.  
-- *Relevance to Vyavastha:* Motivates Model 5 asset health tracking (`STABLE`, `NEEDS_OVERHAUL`, `CRITICAL_REPLACE`) and MTBF analytics inside campus labs and buildings.
+- *Relevance to VYAVASHTA:* Motivates Model 5 asset health tracking (`STABLE`, `NEEDS_OVERHAUL`, `CRITICAL_REPLACE`) and MTBF analytics inside campus labs and buildings.
 
 **[2] R. Yasmin et al., “Combining IoT Deployment and Data Visualization: Experiences Within Campus Maintenance Use-Case,” in *Proc. NOF*, 2018, pp. 101–105, doi: 10.1109/NOF.2018.8598127.**  
 - *Problem:* Facility teams lack real-time visibility into campus environmental and infrastructure anomalies.  
 - *Methodology:* Deploys campus IoT telemetry feeds linked to centralized visual analytics dashboards.  
 - *Limitation:* Hardware IoT sensors require high installation and maintenance budgets across older campus buildings.  
-- *Relevance to Vyavastha:* Demonstrates the operational power of visual campus KPIs (adopted via Chart.js in Admin Cockpit) while proving the value of camera-based human-reported sensing without costly hardware rollouts.
+- *Relevance to VYAVASHTA:* Demonstrates the operational power of visual campus KPIs (adopted via Chart.js in Admin Cockpit) while proving the value of camera-based human-reported sensing without costly hardware rollouts.
 
 **[3] H. Wang et al., “An Intelligent Industrial Visual Monitoring and Maintenance Framework Empowered by Large-Scale Visual and Language Models,” *IEEE Trans. Ind. Cyber-Phys. Syst.*, vol. 2, 2024, pp. 166–175, doi: 10.1109/TICPS.2024.3414292.**  
 - *Problem:* Text-only maintenance logs fail to capture physical defect patterns accurately.  
 - *Methodology:* Applies large vision-language models for visual inspection, defect localization, and maintenance decision support.  
 - *Limitation:* Large foundation VLMs demand heavy GPU compute unsuitable for lightweight campus web servers.  
-- *Relevance to Vyavastha:* Inspires visual evidence triage while justifying Vyavastha's lightweight CPU-executable 256-D feature + MLP architecture for sub-second inference.
+- *Relevance to VYAVASHTA:* Inspires visual evidence triage while justifying VYAVASHTA's lightweight CPU-executable 256-D feature + MLP architecture for sub-second inference.
 
 **[4] X. Yang et al., “Multimodal Large Models for Predictive Maintenance, Workflow Optimization, and Industrial Risk Control,” in *Proc. AIITA*, 2026, doi: 10.1109/AIITA69518.2026.11567057.**  
 - *Problem:* Isolated visual or text pipelines miss contextual safety risks during workflow scheduling.  
 - *Methodology:* Integrates multimodal visual/textual signals for predictive risk control and work-order routing.  
 - *Limitation:* High computational footprint and complex deployment requirements.  
-- *Relevance to Vyavastha:* Validates combining image categorization (Model 1) with text hazard keyword scanning and location criticality (Model 2) for risk-aware SLA scheduling.
+- *Relevance to VYAVASHTA:* Validates combining image categorization (Model 1) with text hazard keyword scanning and location criticality (Model 2) for risk-aware SLA scheduling.
 
 **[5] D. Nabiyeva et al., “Raspberry Pi–Driven Digital Twin of Optical Sensor Networks for Predictive Maintenance in Smart Campuses,” in *Proc. OPTIMA*, 2025, doi: 10.1109/OPTIMA67660.2025.11380382.**  
 - *Problem:* Smart campuses need localized, cost-effective monitoring of recurring facility faults.  
 - *Methodology:* Constructs an edge Raspberry Pi optical digital twin tracking degradation trends.  
 - *Limitation:* Requires dedicated physical edge nodes per monitored zone.  
-- *Relevance to Vyavastha:* Guides asset-level failure history tracking (`InfrastructureAsset`) and building hotspot identification without physical edge hardware dependency.
+- *Relevance to VYAVASHTA:* Guides asset-level failure history tracking (`InfrastructureAsset`) and building hotspot identification without physical edge hardware dependency.
 
 **[6] Kishor N. et al., “Smart Hostel Management System: An Integrated Platform for Biometric Attendance, Geo-Fencing, and Automated Facility Operations,” in *Proc. ACROSET*, 2026, doi: 10.1109/ACROSET70960.2026.11742463.**  
 - *Problem:* Student residential hostels suffer from disconnected complaint logging and manual administration.  
 - *Methodology:* Unified portal integrating facility operations, notifications, and role-based workflows.  
 - *Limitation:* Lacks automated computer vision categorization and before/after repair verification.  
-- *Relevance to Vyavastha:* Informs campus-wide multi-building support (including hostels like *Nalanda Student Residence*) and role-based portal separation.
+- *Relevance to VYAVASHTA:* Informs campus-wide multi-building support (including hostels like *Nalanda Student Residence*) and role-based portal separation.
 
 **[7] D. K. Karuppasamy et al., “Streamlining Hostel Administration through Real Time Event Triggers and Priority Based Complaint Sorting Algorithm with React Native and AWS Integration,” in *Proc. AIMLA*, 2025, doi: 10.1109/AIMLA63829.2025.11040367.**  
 - *Problem:* Standard first-in-first-out complaint queues delay urgent student grievances.  
 - *Methodology:* Event-driven real-time alerts paired with priority-based complaint sorting.  
 - *Limitation:* Priority assignment lacks visual defect validation and duplicate image filtering.  
-- *Relevance to Vyavastha:* Directly parallels `Notification` event triggers on status changes and `-priority_score` sorting in the Technician Workbench.
+- *Relevance to VYAVASHTA:* Directly parallels `Notification` event triggers on status changes and `-priority_score` sorting in the Technician Workbench.
 
 **[8] Dr. Binju Saju et al., “An NLP-Based Chatbot System for Automated Grievance Classification and Management,” in *Proc. ICIMRBE*, 2026, doi: 10.1109/ICIMRBE70745.2026.11709984.**  
 - *Problem:* Students struggle to select appropriate categories in complex institutional portals.  
 - *Methodology:* Uses NLP grievance classification to route complaints automatically to the right office.  
 - *Limitation:* Relies exclusively on user text; cannot detect fake closures or visual severity.  
-- *Relevance to Vyavastha:* Highlights the complementary value of automated classification (implemented visually in Vyavastha, with multimodal TF-IDF identified as future work).
+- *Relevance to VYAVASHTA:* Highlights the complementary value of automated classification (implemented visually in VYAVASHTA, with multimodal TF-IDF identified as future work).
 
 **[9] K. S. N. Gowtham et al., “A Machine Learning Integrated Framework for Automated Civic Complaint Validation and Prioritization in Smart City Governance,” in *Proc. ICSSAS*, 2026, doi: 10.1109/ICSSAS68835.2026.11559493.**  
 - *Problem:* Public infrastructure portals are flooded with invalid, duplicate, and unprioritized civic complaints.  
 - *Methodology:* ML-based validation, deduplication, and priority scoring before dispatching field crews.  
 - *Limitation:* Civic scale omits asset-level MTBF tracking and closed-loop reporter sign-off.  
-- *Relevance to Vyavastha:* Strongly reinforces Model 3 cosine-similarity duplicate detection and Model 2 automated triage before technician dispatch.
+- *Relevance to VYAVASHTA:* Strongly reinforces Model 3 cosine-similarity duplicate detection and Model 2 automated triage before technician dispatch.
 
 **[10] E. Esmaeeli et al., “Managing Maintenance Backlogs: An Integrated Multi-Criteria Decision-Making and Optimization Approach,” *IEEE Access*, vol. 13, 2025, doi: 10.1109/ACCESS.2025.3572411.**  
 - *Problem:* Limited technician teams struggle to schedule growing maintenance backlogs optimally.  
 - *Methodology:* Multi-criteria decision-making (MCDM) scoring weighing risk, asset criticality, and turnaround impact.  
 - *Limitation:* Mathematical optimization lacks integrated photo evidence verification.  
-- *Relevance to Vyavastha:* Directly inspires Model 2's multi-factor severity equation combining category risk, location sensitivity, asset criticality, recurrence count, and safety keywords.
+- *Relevance to VYAVASHTA:* Directly inspires Model 2's multi-factor severity equation combining category risk, location sensitivity, asset criticality, recurrence count, and safety keywords.
 
 ### 2.2 Comparative Literature Table
-**Table 2.1: Comparative Analysis of Reviewed Literature vs. Vyavastha (CampusFix AI)**
+**Table 2.1: Comparative Analysis of Reviewed Literature vs. VYAVASHTA**
 
 | Ref | Domain | Core Technique | Duplicate Check | Closed-Loop Photo Verify | MTBF / Hotspots |
 | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -321,7 +321,7 @@ Existing campus complaint mechanisms suffer from five operational bottlenecks:
 ### 3.1 Existing vs. Proposed System
 **Table 3.1: Functional Comparison**
 
-| Feature / Dimension | Existing Manual / Generic Helpdesk | Proposed Vyavastha (CampusFix AI) |
+| Feature / Dimension | Existing Manual / Generic Helpdesk | Proposed VYAVASHTA |
 | :--- | :--- | :--- |
 | Issue Submission | Text-only or optional attachment | Mandatory Before-Photo (max 10 MB) + Building/Floor/Room + Asset ID |
 | Auto-Categorization | Manual admin reading | Automated 256-D CV + `MLPClassifier` across 6 domains + dept routing |
@@ -338,7 +338,7 @@ Existing campus complaint mechanisms suffer from five operational bottlenecks:
 | **Runtime & Framework** | Python `3.13.1`, Django `>=5.0,<6.0` (Django 5.2), Django REST Framework `>=3.15.0` |
 | **AI/ML & Vision Libraries** | `scikit-learn>=1.4.0`, `numpy>=1.26.0`, `pillow>=10.0.0`, `joblib`, `pandas>=2.2.0`, `opencv-python-headless>=4.9.0` *(note: active vision pipeline uses Pillow + NumPy)* |
 | **Database & Deployment** | SQLite 3 (Development), PostgreSQL (`settings_prod.py`), Gunicorn (`Procfile`), `python-dotenv>=1.0.0` |
-| **Frontend Stack** | HTML5 Templates, Custom CSS (`campusfix.css`), Bootstrap 5.3.3 & Icons (CDN), Chart.js, Vanilla JS |
+| **Frontend Stack** | HTML5 Templates, Custom CSS (`vyavashta.css`), Bootstrap 5.3.3 & Icons (CDN), Chart.js, Vanilla JS |
 | **Hardware (Dev/Server)** | x64 Processor (Intel i3/Ryzen 3 or higher; no GPU required), 4 GB+ RAM, 500 MB free disk space |
 
 ---
@@ -346,8 +346,8 @@ Existing campus complaint mechanisms suffer from five operational bottlenecks:
 ## CHAPTER 4: SYSTEM ARCHITECTURE AND DESIGN
 
 ### 4.1 Overall Multi-Layer Architecture
-Vyavastha follows a modular **4-Layer Architecture**:
-1. **Presentation Layer:** Responsive Django Templates (`frontend/templates/`) using Bootstrap 5 and custom Emerald/Navy CSS (`campusfix.css`), with live image preview and Chart.js analytics.
+VYAVASHTA follows a modular **4-Layer Architecture**:
+1. **Presentation Layer:** Responsive Django Templates (`frontend/templates/`) using Bootstrap 5 and custom Emerald/Navy CSS (`vyavashta.css`), with live image preview and Chart.js analytics.
 2. **Application & RBAC Layer:** Six Django apps (`accounts`, `issues`, `maintenance`, `notifications`, `analytics`, `api`) protected by role decorators (`@student_required`, `@maintenance_required`, `@admin_required`) and Django CSRF/session authentication.
 3. **AI/ML Intelligence Layer (`ai_engine/`):** In-process Python modules for 256-D feature extraction, MLP category prediction (cached in memory via `_LOADED_MODEL_ARTIFACT`), severity/SLA calculation, duplicate detection, before/after verification, and MTBF analytics.
 4. **Persistence Layer:** 15 normalized relational tables in `db.sqlite3` (or PostgreSQL in production) plus local persistent media storage (`media/issues/%Y/%m/`).
@@ -439,7 +439,7 @@ Direct testing of live ticket `CF-2026-0008` (`Status: Awaiting Verification`, R
 ## CHAPTER 8: CONCLUSION AND FUTURE SCOPE
 
 ### 8.1 Conclusion
-**Vyavastha (CampusFix AI)** successfully delivers an end-to-end, role-based, closed-loop smart campus maintenance system uniting Django 5.2, DRF APIs, a 15-model relational schema, and five specialized AI/ML modules. By requiring before-and-after photographic proof, automated safety-hazard escalation, duplicate detection, and reporter approval before closure, the platform eliminates premature ticket closures and equips campus administrators with actionable MTBF intelligence.
+**VYAVASHTA** successfully delivers an end-to-end, role-based, closed-loop smart campus maintenance system uniting Django 5.2, DRF APIs, a 15-model relational schema, and five specialized AI/ML modules. By requiring before-and-after photographic proof, automated safety-hazard escalation, duplicate detection, and reporter approval before closure, the platform eliminates premature ticket closures and equips campus administrators with actionable MTBF intelligence.
 
 ### 8.2 Future Scope
 1. **Real Campus Dataset & True Transfer Learning:** Collect 300–500 real campus photographs per class, split prior to augmentation, and extract deep embeddings using `torchvision` MobileNetV2.

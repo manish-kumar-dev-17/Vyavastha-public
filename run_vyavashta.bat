@@ -1,7 +1,7 @@
 @echo off
-title CampusFix Server Runner
+title VYAVASHTA Server Runner
 echo ========================================================
-echo Starting CampusFix: AI Campus Infrastructure Intelligence
+echo Starting VYAVASHTA: AI Campus Infrastructure Intelligence
 echo ========================================================
 echo.
 cd /d "%~dp0"

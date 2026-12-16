@@ -1,4 +1,4 @@
-# CampusFix: Project Presentation & Viva Voce Comprehensive Guide
+# VYAVASHTA: Project Presentation & Viva Voce Comprehensive Guide
 
 ## Final-Year B.E. Artificial Intelligence & Machine Learning Project Defense
 
@@ -8,7 +8,7 @@
 
 | Slide # | Slide Title | Key Bullet Points & Talking Points |
 | :---: | :--- | :--- |
-| **1** | **Title Slide** | Project Title: *CampusFix: AI-Powered Closed-Loop Campus Infrastructure Intelligence System*<br>Tagline: *"Report It. Track It. Fix It. Verify It."*<br>Team members, Guide name, Department of AI & ML. |
+| **1** | **Title Slide** | Project Title: *VYAVASHTA: AI-Powered Closed-Loop Campus Infrastructure Intelligence System*<br>Tagline: *"Report It. Track It. Fix It. Verify It."*<br>Team members, Guide name, Department of AI & ML. |
 | **2** | **Project Motivation & Problem Statement** | Physical breakdowns (leaks, sparks, broken furniture) disrupt learning.<br>Traditional logbooks suffer from semantic ambiguity, duplicate ticket storms, and unverified repairs. |
 | **3** | **Project Objectives** | 1. Automated Computer Vision triage.<br>2. Dynamic safety escalation with SLAs.<br>3. Cosine-similarity duplicate detection.<br>4. Closed-loop before/after verification.<br>5. Asset MTBF failure analytics. |
 | **4** | **System Architecture** | Decoupled 3-tier architecture: Django backend, Normalized database (15 models), Deep Computer Vision AI Engine, and DRF REST APIs. |
@@ -28,8 +28,8 @@
 
 ### Part 2: Top 25 Viva Voce Questions & Expert Answers
 
-#### Q1: What makes CampusFix "closed-loop"?
-**Answer:** In traditional ticketing systems, once a technician marks a ticket "Resolved", the issue is closed without proof. In CampusFix, a ticket cannot be closed unilaterally by staff. When a technician finishes work, they **must upload an after-repair photograph**. The ticket then enters `Awaiting Verification`. The original reporting student or administrator inspects the before-and-after photographic evidence and must explicitly approve the resolution or request a reopen.
+#### Q1: What makes VYAVASHTA "closed-loop"?
+**Answer:** In traditional ticketing systems, once a technician marks a ticket "Resolved", the issue is closed without proof. In VYAVASHTA, a ticket cannot be closed unilaterally by staff. When a technician finishes work, they **must upload an after-repair photograph**. The ticket then enters `Awaiting Verification`. The original reporting student or administrator inspects the before-and-after photographic evidence and must explicitly approve the resolution or request a reopen.
 
 #### Q2: Why did you choose MobileNetV2-based feature extraction instead of a heavier CNN like ResNet-50 or VGG-16?
 **Answer:** MobileNetV2 utilizes depthwise separable convolutions and inverted residuals with linear bottlenecks. This achieves high representational capacity with significantly fewer parameters (approx. 3.4M parameters vs 138M in VGG-16), making inference sub-second on standard server CPUs without requiring expensive GPUs.
@@ -63,7 +63,7 @@ We add spatial matching bonuses (+0.15 for identical room, +0.05 for same buildi
 #### Q9: How do you enforce security and prevent students from viewing each other's tickets?
 **Answer:** In `issues/views.py`, the `issue_detail_view` verifies `ticket.reporter == request.user`. If an unassigned student attempts to access another user's ticket ID, the system returns an HTTP `403 Forbidden` response.
 
-#### Q10: What is MTBF and how does CampusFix use it?
+#### Q10: What is MTBF and how does VYAVASHTA use it?
 **Answer:** MTBF stands for **Mean Time Between Failures**. In `ai_engine/inference/recurring_analytics.py`, we track repeat breakdowns of individual physical assets (e.g. `AST-PLUMB-202`). MTBF is the average time between failure timestamps:
 $$\text{MTBF} = \frac{\sum (t_i - t_{i-1})}{N - 1}$$
 When MTBF drops below a threshold or failure count exceeds 3, the asset health status triggers `CRITICAL_REPLACE`.

@@ -1,9 +1,11 @@
 import os
 import sys
 import django
+from pathlib import Path
 
 # Setup Django environment
-sys.path.insert(0, r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\backend')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 
@@ -19,7 +21,7 @@ def run_landing_tests():
     content = response.content.decode()
 
     # 1. Brand identity and tagline
-    assert "CampusFix" in content, "Brand title CampusFix not found!"
+    assert "VYAVASHTA" in content, "Brand title VYAVASHTA not found!"
     assert "Report It. Track It." in content, "Official tagline not found in landing hero!"
     print("✔ Brand identity and official tagline verified.")
 

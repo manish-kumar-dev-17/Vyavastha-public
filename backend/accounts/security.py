@@ -9,7 +9,7 @@ from PIL import Image
 # Dedicated security audit logger
 LOG_DIR = Path(__file__).resolve().parent.parent / 'logs'
 os.makedirs(LOG_DIR, exist_ok=True)
-security_logger = logging.getLogger('campusfix.security')
+security_logger = logging.getLogger('vyavashta.security')
 if not security_logger.handlers:
     handler = logging.FileHandler(LOG_DIR / 'security.log', encoding='utf-8')
     formatter = logging.Formatter('[{asctime}] {levelname}: {message}', style='{')

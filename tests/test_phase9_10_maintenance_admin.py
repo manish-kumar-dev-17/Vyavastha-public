@@ -3,9 +3,11 @@ import sys
 import io
 import django
 from PIL import Image
+from pathlib import Path
 
 # Setup Django environment
-sys.path.insert(0, r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\backend')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 

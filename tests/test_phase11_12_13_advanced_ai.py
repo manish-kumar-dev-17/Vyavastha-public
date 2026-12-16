@@ -3,9 +3,11 @@ import sys
 import io
 import django
 from PIL import Image
+from pathlib import Path
 
 # Setup Django environment
-sys.path.insert(0, r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\backend')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 
@@ -15,8 +17,8 @@ from accounts.models import User, Department
 from issues.models import IssueTicket, Building, CampusLocation, InfrastructureAsset, IssueImage
 from maintenance.models import ResolutionVerification
 
-AI_ROOT = r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\ai_engine'
-sys.path.insert(0, AI_ROOT)
+AI_ROOT = PROJECT_ROOT / 'ai_engine'
+sys.path.insert(0, str(AI_ROOT))
 from preprocessing.preprocessor import extract_visual_features
 from inference.duplicate_detector import find_possible_duplicates, compute_cosine_similarity
 from inference.verification_assistant import analyze_resolution_evidence

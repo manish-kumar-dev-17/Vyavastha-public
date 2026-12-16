@@ -24,7 +24,7 @@ from .forms import IssueReportForm
 
 def landing_view(request):
     """
-    Public landing page presenting CampusFix AI platform.
+    Public landing page presenting VYAVASHTA platform.
     """
     stats = {
         'total_tickets': IssueTicket.objects.count(),

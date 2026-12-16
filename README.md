@@ -1,4 +1,4 @@
-# CampusFix: AI-Powered Closed-Loop Campus Infrastructure Intelligence System
+# VYAVASHTA: AI-Powered Closed-Loop Campus Infrastructure Intelligence System
 
 > **Official Tagline:** *"Report It. Track It. Fix It. Verify It."*  
 > **Domain:** Artificial Intelligence & Machine Learning, Computer Vision, Smart Campus Maintenance
@@ -7,7 +7,7 @@
 
 ## 1. Project Overview
 
-**CampusFix** is a functional, enterprise-grade, closed-loop infrastructure intelligence system. It empowers students, faculty, facility managers, and technicians to report, triage, repair, and verify physical campus infrastructure failures (Plumbing, Electrical, Furniture, Cleanliness, Civil Damage, and Water Leakage) using Computer Vision and predictive machine learning.
+**VYAVASHTA** is a functional, enterprise-grade, closed-loop infrastructure intelligence system. It empowers students, faculty, facility managers, and technicians to report, triage, repair, and verify physical campus infrastructure failures (Plumbing, Electrical, Furniture, Cleanliness, Civil Damage, and Water Leakage) using Computer Vision and predictive machine learning.
 
 ### Core Closed-Loop Lifecycle:
 1. **Report It**: Students/faculty upload photographic evidence and campus location.
@@ -47,9 +47,7 @@
 ## 4. Quick Start Guide
 
 ### Step 1: Open Terminal in Project Root
-```powershell
-cd C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix
-```
+Open a terminal in the directory containing this README.
 
 ### Step 2: Activate Virtual Environment
 ```powershell

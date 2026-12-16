@@ -41,7 +41,7 @@ CATEGORIES = [
 
 def train_issue_classifier():
     print("=" * 60)
-    print("CAMPUSFIX AI ENGINE: TRAINING VISUAL CLASSIFICATION MODEL")
+    print("VYAVASHTA AI ENGINE: TRAINING VISUAL CLASSIFICATION MODEL")
     print("=" * 60)
 
     X_list = []

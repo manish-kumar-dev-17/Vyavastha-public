@@ -206,7 +206,7 @@ def admin_export_csv_view(request):
     """
     response = HttpResponse(content_type='text/csv')
     timestamp = timezone.now().strftime('%Y%m%d_%H%M')
-    response['Content-Disposition'] = f'attachment; filename="CampusFix_Report_{timestamp}.csv"'
+    response['Content-Disposition'] = f'attachment; filename="VYAVASHTA_Report_{timestamp}.csv"'
 
     writer = csv.writer(response)
     writer.writerow([

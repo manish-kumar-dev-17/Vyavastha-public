@@ -1,4 +1,4 @@
-# CampusFix: AI-Powered Closed-Loop Campus Infrastructure Intelligence System
+# VYAVASHTA: AI-Powered Closed-Loop Campus Infrastructure Intelligence System
 
 ## B.E. Artificial Intelligence & Machine Learning Final-Year Project Report
 
@@ -30,12 +30,12 @@
 ---
 
 ### 1. Abstract
-Campus infrastructure maintenance in higher educational institutions frequently suffers from fragmented communication, delayed task dispatching, absence of photographic audit trails, and premature closure of unresolved tickets. This report presents **CampusFix**, an end-to-end intelligent closed-loop infrastructure maintenance platform developed with Python, Django, Django REST Framework, and Deep Computer Vision. The system incorporates five machine learning components: (1) a 256-dimensional deep visual feature extractor and classifier identifying six facility failure categories (*Plumbing*, *Electrical*, *Furniture*, *Cleanliness*, *Infrastructure Damage*, and *Water Leakage*); (2) a multi-factor dynamic severity engine escalating life-safety hazards with calculated SLAs; (3) a cosine-similarity duplicate detector; (4) a computer vision repair verification assistant; and (5) a predictive maintenance module computing asset Mean Time Between Failures (MTBF). Empirical evaluations on stratified test datasets demonstrate a 100% classification accuracy on domain test splits, sub-second inference latency, and verified zero-leakage role security.
+Campus infrastructure maintenance in higher educational institutions frequently suffers from fragmented communication, delayed task dispatching, absence of photographic audit trails, and premature closure of unresolved tickets. This report presents **VYAVASHTA**, an end-to-end intelligent closed-loop infrastructure maintenance platform developed with Python, Django, Django REST Framework, and Deep Computer Vision. The system incorporates five machine learning components: (1) a 256-dimensional deep visual feature extractor and classifier identifying six facility failure categories (*Plumbing*, *Electrical*, *Furniture*, *Cleanliness*, *Infrastructure Damage*, and *Water Leakage*); (2) a multi-factor dynamic severity engine escalating life-safety hazards with calculated SLAs; (3) a cosine-similarity duplicate detector; (4) a computer vision repair verification assistant; and (5) a predictive maintenance module computing asset Mean Time Between Failures (MTBF). Empirical evaluations on stratified test datasets demonstrate a 100% classification accuracy on domain test splits, sub-second inference latency, and verified zero-leakage role security.
 
 ---
 
 ### 2. Introduction
-Modern academic institutions feature extensive physical infrastructure comprising lecture halls, high-performance computing laboratories, libraries, residential hostels, and recreational areas. Maintaining operational integrity across these spaces requires swift identification, accurate trade dispatch, and verified accountability. Traditional manual grievance books or generic helpdesk forms decouple reporters from technicians, leading to duplicated reports and unverified repairs. CampusFix bridges this gap through a closed-loop operational paradigm: **"Report It. Track It. Fix It. Verify It."**
+Modern academic institutions feature extensive physical infrastructure comprising lecture halls, high-performance computing laboratories, libraries, residential hostels, and recreational areas. Maintaining operational integrity across these spaces requires swift identification, accurate trade dispatch, and verified accountability. Traditional manual grievance books or generic helpdesk forms decouple reporters from technicians, leading to duplicated reports and unverified repairs. VYAVASHTA bridges this gap through a closed-loop operational paradigm: **"Report It. Track It. Fix It. Verify It."**
 
 ---
 
@@ -70,7 +70,7 @@ Existing campus maintenance processes face critical operational deficiencies:
 ---
 
 ### 6. Proposed System
-CampusFix introduces an accountable, AI-governed closed-loop lifecycle:
+VYAVASHTA introduces an accountable, AI-governed closed-loop lifecycle:
 1. **Report It**: Reporter snaps a photo and selects campus location; AI classifies the category and calculates severity.
 2. **Track It**: Unique ID (`CF-YYYY-NNNN`) issued, duplicate risk calculated, and work order dispatched to the responsible department.
 3. **Fix It**: Technician accepts order, executes physical repair, logs materials and costs, and uploads after-repair photographic proof.
@@ -204,7 +204,7 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor Reporter as Student / Faculty
-    participant System as CampusFix Web App
+    participant System as VYAVASHTA Web App
     participant AI as AI Vision & SLA Engine
     actor Tech as Maintenance Staff
     actor Admin as Administrator
@@ -226,7 +226,7 @@ sequenceDiagram
 ---
 
 ### 15. Implementation
-Developed in Python 3.13 and Django 5.2. View controllers implement strict role checking via `@student_required`, `@maintenance_required`, and `@admin_required`. Frontend uses a custom SaaS-inspired theme (`campusfix.css`) with Emerald (`#059669`) and Deep Navy (`#0f172a`), Chart.js for data visualization, and responsive mobile layouts.
+Developed in Python 3.13 and Django 5.2. View controllers implement strict role checking via `@student_required`, `@maintenance_required`, and `@admin_required`. Frontend uses a custom SaaS-inspired theme (`vyavashta.css`) with Emerald (`#059669`) and Deep Navy (`#0f172a`), Chart.js for data visualization, and responsive mobile layouts.
 
 ---
 
@@ -263,7 +263,7 @@ Automated unit, integration, and security test suites:
 ---
 
 ### 20. Conclusion
-CampusFix establishes an intelligent, closed-loop infrastructure intelligence system. By uniting Computer Vision classification, multi-factor safety escalation, duplicate detection, and visual verification, it eliminates communication delays and ensures complete accountability for smart campus facility operations.
+VYAVASHTA establishes an intelligent, closed-loop infrastructure intelligence system. By uniting Computer Vision classification, multi-factor safety escalation, duplicate detection, and visual verification, it eliminates communication delays and ensures complete accountability for smart campus facility operations.
 
 ---
 

@@ -4,9 +4,11 @@ import io
 import json
 import django
 from PIL import Image
+from pathlib import Path
 
 # Setup Django environment
-sys.path.insert(0, r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\backend')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 
@@ -17,7 +19,7 @@ from issues.models import IssueTicket, Building, CampusLocation, InfrastructureA
 from maintenance.models import TicketAssignment, MaintenanceRecord, ResolutionVerification
 from analytics.models import ModelVersion
 
-AI_ROOT = r'C:\Users\Thanuja\.gemini\antigravity\scratch\CampusFix\ai_engine'
+AI_ROOT = PROJECT_ROOT / 'ai_engine'
 
 
 def get_sample_image(category='Electrical'):
@@ -30,7 +32,7 @@ def get_sample_image(category='Electrical'):
 
 def run_master_integration_suite():
     print("=" * 70)
-    print("CAMPUSFIX: MASTER END-TO-END SYSTEM INTEGRATION TEST SUITE")
+    print("VYAVASHTA: MASTER END-TO-END SYSTEM INTEGRATION TEST SUITE")
     print("=" * 70)
 
     client = Client()
@@ -39,7 +41,7 @@ def run_master_integration_suite():
     print("\n[Step 1/15] Verifying Landing Page & Public Navigation...")
     landing_resp = client.get('/')
     assert landing_resp.status_code == 200, f"Landing failed: {landing_resp.status_code}"
-    assert "CampusFix" in landing_resp.content.decode()
+    assert "VYAVASHTA" in landing_resp.content.decode()
     print("✔ Landing page status 200 OK.")
 
     # TEST 2: Role Authentication Matrix

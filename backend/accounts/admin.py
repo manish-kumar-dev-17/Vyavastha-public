@@ -22,12 +22,12 @@ class CustomUserAdmin(UserAdmin):
     list_display = ('username', 'email', 'role', 'department', 'roll_or_staff_id', 'is_staff', 'is_active')
     list_filter = ('role', 'is_staff', 'is_active', 'department')
     fieldsets = UserAdmin.fieldsets + (
-        ('CampusFix Role & Identification', {
+        ('VYAVASHTA Role & Identification', {
             'fields': ('role', 'department', 'roll_or_staff_id', 'phone_number', 'is_verified'),
         }),
     )
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('CampusFix Role & Identification', {
+        ('VYAVASHTA Role & Identification', {
             'fields': ('role', 'department', 'roll_or_staff_id', 'phone_number', 'is_verified'),
         }),
     )
